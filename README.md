@@ -665,6 +665,7 @@ Anyone experiencing serious or emergency symptoms should seek immediate professi
 - Safety and Triage Assessment
 
 **Developer:** Harshita Vashisht
+               Aryaa Chopra
 
 **GitHub:** [harshitavashisht24-png](https://github.com/harshitavashisht24-png)
 
