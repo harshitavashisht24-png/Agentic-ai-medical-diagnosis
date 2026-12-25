@@ -29,7 +29,9 @@ if not GROQ_API_KEY:
 llm = ChatGroq(
     groq_api_key=GROQ_API_KEY,
     model="openai/gpt-oss-20b",
-    temperature=0
+    temperature=0,
+    reasoning_effort="low",
+    max_tokens=4096
 )
 
 

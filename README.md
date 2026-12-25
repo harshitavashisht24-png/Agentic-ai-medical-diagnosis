@@ -76,7 +76,6 @@ AGENTIC MEDICAL DIAGNOSIS/
 ├── app/
 │   └── main.py                     # Streamlit Web User Interface
 │
-├── vector_db/                      # Persistent ChromaDB vector storage
 ├── requirements.txt                # Python environment dependencies
 └── README.md                       # Project documentation
 🔬 Medical Knowledge Base
