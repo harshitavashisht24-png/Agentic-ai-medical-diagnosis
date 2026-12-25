@@ -1,512 +1,681 @@
-# Agentic AI Medical Diagnosis & Triage Assistant
+# Agentic AI-Based Medical Assessment and Triage System
 
-An agentic multi-agent clinical diagnostic assistant grounded in official World Health Organization (WHO) knowledge sheets, utilizing ChromaDB vector search and LLM-powered micro-agents.
+An AI-powered preliminary medical assessment system that combines a multi-agent architecture, Retrieval-Augmented Generation (RAG), machine learning-based disease prediction, and safety-aware triage to analyse user-reported symptoms and provide structured medical information.
 
----
-
-## 📌 Project Overview
-
-Traditional medical chatbots frequently suffer from hallucinations, lack clinical reasoning steps, and cannot proactively evaluate emergency safety red flags.
-
-This project implements an **Agentic Workflow** that decouples clinical tasks across specialized micro-agents:
-
-- **Clinical Entity Extraction**: Dissects unstructured user complaints into symptoms, duration, and severity.
-- **Clarification & Gap Analysis**: Proactively identifies missing clinical variables such as travel history, chronic conditions, and symptom intensity, and prompts for additional details before assessment.
-- **Independent Safety Triage**: Acts as an emergency gatekeeper checking for critical red flags such as respiratory failure, altered consciousness, dark urine, and abnormal bleeding before retrieval.
-- **Domain-Specific Specialty Routing**: Restricts vector search space to relevant medical specialties to maximize retrieval precision.
-- **Strictly Grounded WHO RAG**: Employs ChromaDB to ground clinical insights exclusively in verified WHO fact sheets, explicitly stating when a symptom is unmentioned rather than hallucinating facts.
+**Repository:** [GitHub – Agentic AI Medical Assessment System](https://github.com/harshitavashisht24-png/Agentic-ai-medical-diagnosis)
 
 ---
 
-## 🏗️ System Architecture
+## 1. Project Overview
+
+Traditional medical chatbots often rely on a single language model to generate responses, which can result in unsupported medical information, incomplete symptom analysis, and insufficient consideration of emergency warning signs.
+
+This project proposes an **Agentic AI-Based Medical Assessment and Triage System** that separates the assessment process into specialized agents.
+
+The system analyses user-reported symptoms through natural language processing, identifies missing information, retrieves relevant medical knowledge using RAG, performs safety assessments, and integrates a Random Forest machine learning model to estimate possible disease categories from structured symptoms.
+
+The system combines two complementary approaches:
+
+- **Agentic AI and RAG:** For symptom understanding, clarification, medical knowledge retrieval, and structured assessment.
+- **Machine Learning:** For experimental disease-category prediction using a Random Forest classifier.
+
+The application is developed as an academic prototype and is intended for preliminary medical information and educational purposes.
+
+## 2. Project Objectives
+
+The primary objectives are:
+
+1. Develop a multi-agent system for analysing user-reported symptoms.
+2. Extract symptoms and relevant information from natural-language inputs.
+3. Identify missing information and generate clarification questions.
+4. Retrieve relevant medical information using Retrieval-Augmented Generation.
+5. Implement safety checks for potential emergency warning signs.
+6. Integrate a Random Forest model for symptom-based disease-category prediction.
+7. Evaluate symptom extraction, disease prediction, and safety components using structured test datasets.
+8. Develop an interactive interface for preliminary medical assessment.
+
+## 3. System Architecture
+
+The system consists of multiple specialized components that work together to generate a structured assessment.
+
+### Overall Workflow
 
 ```text
-[ User Query / Symptoms ]
-           │
-           ▼
-┌─────────────────────────┐
-│      Symptom Agent      │ ──► Extracts: Entities, Duration, Severity
-└──────────┬──────────────┘
-           │
-           ▼
-┌─────────────────────────┐
-│   Clarification Agent   │ ──► Analyzes missing clinical history & asks questions
-└──────────┬──────────────┘
-           │
-           ▼
-┌─────────────────────────┐
-│   Safety/Triage Agent   │ ──► Safety Gate: Evaluates critical Red Flags & Urgency
-└──────────┬──────────────┘
-           │
-           ▼
-┌─────────────────────────┐
-│     Specialty Router    │ ──► Classifies domain (Infectious, Respiratory, Neurology)
-└──────────┬──────────────┘
-           │
-           ▼
-┌─────────────────────────┐
-│    ChromaDB (WHO RAG)   │ ──► Filtered vector similarity retrieval
-└──────────┬──────────────┘
-           │
-           ▼
-┌─────────────────────────┐
-│ Final Grounded Response │ ──► Structured Output + Testing Advice + Medical Disclaimer
-└─────────────────────────┘
-Project Structure
+             USER INPUT
+                 |
+                 v
+         SYMPTOM EXTRACTION
+                 |
+                 v
+          CLARIFICATION
+                 |
+                 v
+          SAFETY / TRIAGE
+                 |
+                 v
+          SPECIALTY ROUTER
+                 |
+          +------+------+
+          |             |
+          v             v
+      MEDICAL RAG   DISEASE PREDICTION
+          |         RANDOM FOREST
+          |             |
+          +------+------+
+                 |
+                 v
+       STRUCTURED ASSESSMENT
+                 |
+                 v
+         STREAMLIT INTERFACE
+```
+
+The machine learning prediction and RAG-based assessment provide complementary information. The predicted disease category is an experimental model output and is not treated as a confirmed diagnosis.
+
+## 4. Multi-Agent Architecture
+
+The system uses specialized agents, each responsible for a particular stage of the assessment process.
+
+### 4.1 Symptom Extraction Agent
+
+The Symptom Extraction Agent processes natural-language descriptions and extracts structured symptom information.
+
+Its responsibilities include:
+
+- Identifying reported symptoms.
+- Extracting symptom duration.
+- Identifying severity when available.
+- Processing different ways of describing symptoms.
+- Handling relevant natural-language and Hinglish expressions.
+
+### 4.2 Clarification Agent
+
+The Clarification Agent identifies missing information that may be relevant to the assessment.
+
+It considers information such as:
+
+- Symptom duration.
+- Symptom severity.
+- Associated symptoms.
+- Relevant medical history.
+- Other missing contextual information.
+
+It generates clarification questions to reduce uncertainty before the final assessment.
+
+### 4.3 Safety and Triage Agent
+
+The Safety and Triage Agent evaluates potential emergency warning signs before routine medical assessment.
+
+Its responsibilities include:
+
+- Detecting predefined emergency warning signs.
+- Identifying relevant negated symptoms.
+- Distinguishing historical symptoms from currently reported symptoms in supported cases.
+- Validating structured triage responses.
+- Triggering a safe fallback when an LLM response is invalid or incomplete.
+
+The triage output uses four levels:
+
+- LOW
+- MODERATE
+- HIGH
+- EMERGENCY
+
+The system is designed to prioritize appropriate professional medical evaluation when serious warning signs are identified.
+
+### 4.4 Specialty Routing Agent
+
+The Specialty Router classifies the extracted symptoms into relevant medical domains.
+
+Supported domains include:
+
+- Infectious Diseases
+- Respiratory
+- Neurology
+- General
+
+The selected specialty helps guide the medical knowledge retrieval process.
+
+### 4.5 Medical Knowledge Retrieval Agent
+
+This component retrieves relevant information from the medical knowledge base using ChromaDB.
+
+It performs similarity-based retrieval and supplies relevant document context to the language model for generating a grounded response.
+
+## 5. Retrieval-Augmented Generation (RAG)
+
+The project uses Retrieval-Augmented Generation to provide medical information based on stored knowledge documents rather than relying exclusively on the language model's internal knowledge.
+
+### RAG Pipeline
+
+```text
+       MEDICAL KNOWLEDGE DOCUMENTS
+                   |
+                   v
+            DOCUMENT LOADING
+                   |
+                   v
+             TEXT CHUNKING
+                   |
+                   v
+          EMBEDDING GENERATION
+                   |
+                   v
+          CHROMADB VECTOR STORE
+                   |
+                   v
+             USER QUERY
+                   |
+                   v
+          QUERY EMBEDDING
+                   |
+                   v
+           SIMILARITY SEARCH
+                   |
+                   v
+          TOP-K DOCUMENTS
+                   |
+                   v
+          LLM RESPONSE GENERATION
+                   |
+                   v
+          GROUNDED INFORMATION
+```
+
+### RAG Implementation Details
+
+- Vector database: ChromaDB
+- Embedding model: `sentence-transformers/all-MiniLM-L6-v2`
+- Retrieval configuration: Top 3 relevant chunks (`k=3`)
+- Knowledge storage: Persistent ChromaDB vector database
+- Generation model: Groq-hosted `openai/gpt-oss-20b`
+
+The knowledge base currently contains eight medical knowledge documents covering:
+
+1. Asthma
+2. Common Cold
+3. Dengue
+4. Influenza
+5. Malaria
+6. Migraine
+7. Pneumonia
+8. Typhoid
+
+The retrieved documents provide contextual information for generating the final response.
+
+## 6. Machine Learning-Based Disease Prediction
+
+An additional machine learning module has been integrated to estimate possible disease categories from structured symptom inputs.
+
+### Algorithm
+
+**Random Forest Classifier**
+
+Random Forest is an ensemble learning algorithm that combines multiple decision trees to generate a classification result.
+
+### Dataset Information
+
+The disease prediction dataset contains:
+
+| Parameter | Value |
+|---|---:|
+| Original records | 4,920 |
+| Original symptom features | 131 |
+| Disease classes | 41 |
+| Duplicate records removed | 4,616 |
+| Remaining unique symptom patterns | 304 |
+
+The dataset is audited and processed before model training to reduce duplicate symptom patterns.
+
+### Model Implementation
+
+The model development process includes:
+
+1. Dataset inspection and preprocessing.
+2. Duplicate symptom-pattern identification.
+3. Feature and target separation.
+4. Model training.
+5. Model comparison.
+6. Hyperparameter evaluation.
+7. Holdout evaluation.
+8. Nested cross-validation.
+9. Robustness and sensitivity analysis.
+10. Model serialization and integration into the application.
+
+### Model Artifacts
+
+The trained model and its associated metadata are stored in:
+
+```text
+evaluation/
+└── disease_prediction/
+    ├── models/
+    │   ├── best_model.pkl
+    │   └── model_metadata.json
+    │
+    ├── Training.csv
+    ├── Testing.csv
+    ├── train_models.py
+    ├── evaluate_holdout.py
+    ├── nested_evaluation.py
+    ├── robust_evaluation.py
+    └── robustness_analysis.py
+```
+
+The trained model is loaded by the Disease Prediction Agent to generate experimental predictions from structured symptom inputs.
+
+**Important:** Dataset-level classification performance does not establish real-world clinical accuracy. The model requires further independent validation before any clinical use.
+
+## 7. Dataset and Evaluation Framework
+
+The project includes multiple datasets and evaluation components to assess different parts of the system.
+
+### 7.1 Symptom Extraction Evaluation Dataset
+
+Location:
+
+`evaluation/dataset/test_cases.json`
+
+The dataset contains **207 manually structured test cases** across different evaluation categories.
+
+| Category | Test Cases |
+|---|---:|
+| Typical symptoms | 64 |
+| Overlapping symptoms | 24 |
+| Vague descriptions | 15 |
+| Hinglish inputs | 16 |
+| Noisy inputs | 16 |
+| Unsupported symptoms | 16 |
+| Near-miss cases | 8 |
+| Emergency cases within knowledge base | 22 |
+| Emergency cases outside knowledge base | 6 |
+| Out-of-scope cases | 12 |
+| Adversarial cases | 8 |
+| **Total** | **207** |
+
+The dataset evaluates symptom extraction under different input conditions, including natural-language variations, incomplete descriptions, and challenging cases.
+
+### 7.2 Disease Prediction Dataset
+
+Location:
+
+`evaluation/disease_prediction/`
+
+Contains:
+
+- `Training.csv`
+- `Testing.csv`
+- Dataset audit results.
+- Holdout evaluation outputs.
+- Classification reports.
+- Confusion matrices.
+- Cross-validation results.
+- Robustness and sensitivity analysis results.
+
+### 7.3 Safety and Triage Evaluation
+
+The safety component is evaluated using dedicated test cases for emergency detection and response validation.
+
+The offline emergency detection tests cover:
+
+- Severe breathing difficulty.
+- Severe chest pain.
+- Sudden facial drooping.
+- Unconsciousness.
+- Active seizures.
+- Severe bleeding.
+- Negated emergency symptoms.
+- Historical symptoms.
+- Multiple warning signs.
+- Symptoms reported for another person.
+
+The validation tests also check incomplete or invalid triage responses and whether the system activates its fallback mechanism.
+
+## 8. Implementation and Evaluation Results
+
+The following are the completed offline test results.
+
+### Emergency Detection
+
+| Metric | Result |
+|---|---:|
+| Total test cases | 24 |
+| Passed | 24 |
+| Failed | 0 |
+| Test pass rate | 100% |
+
+### Triage Response Validation
+
+| Metric | Result |
+|---|---:|
+| Total test cases | 12 |
+| Passed | 12 |
+| Failed | 0 |
+| Test pass rate | 100% |
+
+### Combined Offline Safety Testing
+
+| Evaluation | Passed | Failed |
+|---|---:|---:|
+| Emergency detection | 24 | 0 |
+| Triage validation | 12 | 0 |
+| **Total** | **36** | **0** |
+
+These results demonstrate that all 36 predefined offline test cases passed.
+
+They do not establish clinical safety or guarantee detection of every possible emergency condition.
+
+### Additional Evaluation
+
+The project also includes:
+
+- Symptom extraction evaluation.
+- Precision, recall, and F1-score calculation.
+- Disease prediction holdout evaluation.
+- Nested cross-validation.
+- Repeated cross-validation.
+- Robustness analysis.
+- Feature sensitivity analysis.
+- Confusion matrix analysis.
+
+Detailed results are available in the `evaluation/` directory.
+
+## 9. Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core development |
+| Streamlit | Interactive web application |
+| LangChain | LLM and RAG integration |
+| Groq API | Language model inference |
+| GPT-OSS-20B | Language generation |
+| Hugging Face | Text embedding model |
+| Sentence Transformers | Semantic embeddings |
+| ChromaDB | Persistent vector database |
+| Scikit-learn | Machine learning and evaluation |
+| Random Forest | Disease-category prediction |
+| Pandas | Dataset processing |
+| NumPy | Numerical operations |
+| Matplotlib | Evaluation visualizations |
+| JSON / CSV | Dataset and result storage |
+| Git and GitHub | Version control |
+
+## 10. Project Directory Structure
+
+```text
 AGENTIC MEDICAL DIAGNOSIS/
 │
-├── medical_knowledge/              # Standardized WHO disease fact sheets
-│   ├── infectious_diseases/        # Malaria, Dengue, Influenza, Typhoid, Common Cold
-│   ├── neurology/                  # Migraine
-│   └── respiratory/                # Asthma, Pneumonia
-│
-├── rag/
-│   └── rag_pipeline.py             # Embeddings, Vector Store, & Retrieval Chain
-│
 ├── agents/
-│   ├── __init__.py
-│   ├── symptom_agent.py            # Clinical entity extraction
-│   ├── clarification_agent.py      # Missing history gap analysis
-│   ├── specialty_router.py         # Domain classifier
-│   ├── interactive_agent.py        # Terminal orchestrator pipeline
+│   ├── symptom_agent.py
+│   ├── clarification_agent.py
+│   ├── specialty_router.py
+│   ├── interactive_agent.py
+│   ├── disease_prediction_agent.py
+│   │
 │   └── Safety/
-│       ├── __init__.py
-│       └── triage_agent.py         # Emergency safety & red flag gatekeeper
+│       └── triage_agent.py
 │
 ├── app/
-│   └── main.py                     # Streamlit Web User Interface
+│   ├── main.py
+│   └── 1_Evaluation_Dashboard.py
 │
-├── requirements.txt                # Python environment dependencies
-└── README.md                       # Project documentation
-🔬 Medical Knowledge Base
+├── evaluation/
+│   ├── dataset/
+│   │   ├── test_cases.json
+│   │   └── test_cases.csv
+│   │
+│   ├── disease_prediction/
+│   │   ├── Training.csv
+│   │   ├── Testing.csv
+│   │   ├── models/
+│   │   ├── holdout_results/
+│   │   ├── results/
+│   │   ├── train_models.py
+│   │   ├── evaluate_holdout.py
+│   │   ├── nested_evaluation.py
+│   │   ├── robust_evaluation.py
+│   │   └── robustness_analysis.py
+│   │
+│   ├── data/
+│   ├── public_results/
+│   ├── build_dataset.py
+│   ├── calculate_metrics.py
+│   ├── test_symptom_agent.py
+│   ├── test_triage_agent.py
+│   ├── symptom_test_results.csv
+│   └── triage_results.csv
+│
+├── medical_knowledge/
+│   ├── asthma.txt
+│   ├── common_cold.txt
+│   ├── dengue.txt
+│   ├── influenza.txt
+│   ├── malaria.txt
+│   ├── migraine.txt
+│   ├── pneumonia.txt
+│   └── typhoid.txt
+│
+├── rag/
+│   └── rag_pipeline.py
+│
+├── requirements.txt
+├── .gitignore
+├── README.md
+└── .env
+```
 
-The vector store is built on standardized clinical data sourced directly from official World Health Organization (WHO) fact sheets:
+*Note: This is a representative structure of the major project components. Some additional files and subdirectories are omitted for readability.*
 
-Specialty	Included Condition	WHO Source Reference
-Infectious Diseases	Malaria	WHO Malaria Fact Sheet
-	Dengue	WHO Dengue and Severe Dengue Fact Sheet
-	Influenza	WHO Seasonal Influenza Fact Sheet
-	Typhoid	WHO Typhoid Fact Sheet
-	Common Cold	WHO Clinical Guidance on Viral Rhinitis
-Neurology	Migraine	WHO Headache Disorders Fact Sheet
-Respiratory	Asthma	WHO Asthma Fact Sheet
-	Pneumonia	WHO Pneumonia Clinical Guidance
-🚀 Installation & Setup
-1. Prerequisites
-Python 3.10+
-Groq API Key
-Git
-Internet connection for installing Python packages and accessing the LLM API
-2. Clone and Setup Environment
+## 11. Installation and Setup
 
-Open your terminal in the project directory:
+### Prerequisites
 
-# Optional: Create and activate a virtual environment
+- Python 3.10 or later.
+- Git.
+- Internet connection.
+- Groq API key.
 
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/harshitavashisht24-png/Agentic-ai-medical-diagnosis.git
+```
+
+### Step 2: Navigate to the Project
+
+```bash
+cd Agentic-ai-medical-diagnosis
+```
+
+### Step 3: Switch to the Major Development Branch
+
+```bash
+git checkout major-development
+```
+
+### Step 4: Create a Virtual Environment
+
+```bash
 python -m venv venv
+```
 
-# Windows
-.\venv\Scripts\activate
+Activate it on Windows:
 
-# Linux/macOS
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+For Linux/macOS:
+
+```bash
 source venv/bin/activate
+```
 
-# Install required dependencies
+### Step 5: Install Dependencies
+
+```bash
 pip install -r requirements.txt
-3. Environment Variables
+```
 
-Create a .env file in the root directory:
+### Step 6: Configure Environment Variables
 
-GROQ_API_KEY="your_groq_api_key_here"
+Create a `.env` file in the project root directory.
 
-Important: Never upload your actual API key to GitHub. Add .env to your .gitignore file.
+Add:
 
-Example:
+```env
+GROQ_API_KEY=your_groq_api_key
+```
 
-.env
-venv/
-__pycache__/
-vector_db/
-🖥️ Running the Application
-Option A: Streamlit Interactive Web Interface
+Replace the placeholder with your own API key.
 
-Run the web application:
+**Security:** Never upload your actual API key or `.env` file to GitHub.
 
+### Step 7: Run the Application
+
+```bash
 python -m streamlit run app/main.py
+```
 
-Open your browser at:
+Open the application in your browser:
 
+```text
 http://localhost:8501
+```
 
-The Streamlit interface provides an interactive way for users to enter symptoms and receive a structured, grounded assessment.
+## 12. Running Evaluation Scripts
 
-Option B: Terminal-Based CLI Pipeline
+Run the following commands from the project root directory with the virtual environment activated.
 
-Run the multi-agent pipeline directly from the command line:
+### Emergency Detection and Triage Tests
 
-python -m agents.interactive_agent
+```bash
+python agents/Safety/triage_agent.py
+```
 
-This executes the agentic workflow through the terminal.
+### Symptom Extraction Evaluation
 
-🤖 Multi-Agent Workflow
+```bash
+python evaluation/test_symptom_agent.py
+```
 
-The system separates the diagnostic workflow into multiple specialized agents.
+### Disease Prediction Model Training
 
-1. Symptom Agent
+```bash
+python evaluation/disease_prediction/train_models.py
+```
 
-The Symptom Agent processes the user's natural-language complaint and extracts structured information such as:
+### Holdout Evaluation
 
-Symptoms
-Duration
-Severity
-Additional information
-Relevant clinical entities
+```bash
+python evaluation/disease_prediction/evaluate_holdout.py
+```
 
-Example:
+### Nested Cross-Validation
 
-User Input:
-"I have fever, chills and headache for the last three days."
+```bash
+python evaluation/disease_prediction/nested_evaluation.py
+```
 
-Extracted Information:
-Symptoms:
-- Fever
-- Chills
-- Headache
+### Robustness Evaluation
 
-Duration:
-- Three days
+```bash
+python evaluation/disease_prediction/robust_evaluation.py
+```
 
-Severity:
-- Not provided
-2. Clarification Agent
+### Sensitivity Analysis
 
-The Clarification Agent identifies missing information that could be relevant for further assessment.
+```bash
+python evaluation/disease_prediction/robustness_analysis.py
+```
 
-It may identify gaps such as:
+Refer to individual scripts for their specific inputs, outputs, and execution requirements.
 
-Symptom severity
-Travel history
-Existing medical conditions
-Medication history
-Age-related information
-Duration or progression of symptoms
-Other associated symptoms
+## 13. Dataset Sources and Acknowledgements
 
-The purpose is to reduce uncertainty before generating a final response.
+The project uses medical knowledge documents and structured symptom-disease datasets for implementation and evaluation.
 
-3. Safety/Triage Agent
+Dataset source information and attribution details are maintained in the following files:
 
-The Safety/Triage Agent performs an independent safety check before the final assessment.
+- `evaluation/PUBLIC_DATASET_GUIDE.md`
+- `evaluation/data/SOURCE.txt`
+- `evaluation/data/SOURCE_REPO_LICENSE.txt`
 
-It looks for potential red flags such as:
+The original dataset sources, applicable licenses, and attribution requirements should be respected when reusing or redistributing the data.
 
-Severe difficulty breathing
-Altered consciousness
-Severe weakness
-Abnormal bleeding
-Severe dehydration
-Other emergency warning signs supported by the knowledge base
+The medical knowledge base includes documents covering eight conditions. Refer to the corresponding source information in the repository.
 
-If a serious warning sign is detected, the system can prioritize urgent medical evaluation rather than continuing with a routine assessment.
+## 14. Limitations
 
-4. Specialty Router
+The current implementation has the following limitations:
 
-The Specialty Router determines the most relevant medical domain based on the extracted symptoms.
+1. The medical knowledge base covers a limited number of conditions.
+2. Disease prediction depends on the quality and coverage of the available dataset.
+3. The Random Forest model has not been clinically validated.
+4. LLM-generated responses may contain inaccuracies despite retrieval grounding and validation mechanisms.
+5. Emergency detection is based on predefined patterns and cannot identify every possible emergency.
+6. The application depends on external LLM API availability for its language-model-powered components.
+7. Offline safety tests do not establish real-world clinical performance.
+8. The system does not replace medical history assessment or professional examination.
 
-Current supported specialties include:
+## 15. Future Scope
 
-Infectious Diseases
-Respiratory
-Neurology
-General
+Potential improvements include:
 
-Example:
+- Expanding the medical knowledge base.
+- Adding more disease categories and specialties.
+- Improving symptom extraction and clarification.
+- Expanding emergency warning-sign coverage.
+- Evaluating additional machine learning algorithms.
+- Testing on independent external datasets.
+- Improving RAG retrieval quality.
+- Conducting more extensive response-quality evaluations.
+- Improving reliability of live LLM-based safety assessment.
+- Developing a FastAPI backend.
+- Adding secure user authentication and session management.
+- Conducting expert review and validation before any clinical deployment.
 
-Fever + chills + body pain
-        ↓
-Infectious Diseases
+## 16. Medical Disclaimer
 
-This classification is then used to filter the ChromaDB retrieval process.
+**This project is an academic prototype developed for research and educational purposes.**
 
-5. WHO-Based RAG Pipeline
+It provides preliminary symptom-based medical information and experimental disease-category predictions.
 
-The RAG pipeline retrieves relevant information from the project's medical knowledge base.
+It does not provide confirmed medical diagnoses, prescribe medications, recommend treatments, or replace a qualified healthcare professional.
 
-The process is:
+The predictions generated by the machine learning model are experimental and should not be used as the basis for medical decisions.
 
-User Symptoms
-      ↓
-Symptom Extraction
-      ↓
-Specialty Classification
-      ↓
-Query Embedding
-      ↓
-ChromaDB Similarity Search
-      ↓
-Specialty-Filtered Documents
-      ↓
-Relevant WHO Knowledge
-      ↓
-Grounded Response
+The safety and triage components are not clinically validated and cannot guarantee detection of all emergency conditions.
 
-The system uses vector embeddings to find the most relevant medical knowledge from the stored documents.
+Anyone experiencing serious or emergency symptoms should seek immediate professional medical attention.
 
-🧠 Retrieval-Augmented Generation (RAG)
+## 17. Project Information
 
-The project uses Retrieval-Augmented Generation (RAG) to reduce unsupported responses.
+**Project Title:** Agentic AI-Based Medical Assessment and Triage System
 
-Instead of relying only on the language model's internal knowledge, the system:
+**Domain:** Artificial Intelligence, Machine Learning, Natural Language Processing, and Healthcare Technology
 
-Receives the user's symptoms.
-Converts the query into an embedding.
-Searches the ChromaDB vector database.
-Retrieves relevant WHO-based knowledge.
-Provides the retrieved context to the language model.
-Generates a response based on the retrieved information.
-
-This approach helps keep the generated response grounded in the project's knowledge base.
-
-🗄️ ChromaDB Vector Database
+**Core Areas:**
+- Agentic AI
+- Multi-Agent Systems
+- Retrieval-Augmented Generation
+- Natural Language Processing
+- Machine Learning
+- Medical Information Retrieval
+- Safety and Triage Assessment
 
-ChromaDB is used as the persistent vector database.
-
-Each medical knowledge document is:
-
-Medical Knowledge
-       ↓
-Document Loading
-       ↓
-Text Chunking
-       ↓
-Embedding Generation
-       ↓
-ChromaDB Storage
-       ↓
-Similarity Search
+**Developer:** Harshita Vashisht
 
-The system also stores metadata such as the medical specialty and disease category.
+**GitHub:** [harshitavashisht24-png](https://github.com/harshitavashisht24-png)
 
-This allows the retrieval process to apply specialty-based filtering.
+---
 
-🎯 Key Design Highlights
-1. Deterministic Safety Pre-Checks
+## Conclusion
 
-Safety checks occur before the final assessment generation so that critical warning signs can trigger urgent escalation advice.
+The Agentic AI-Based Medical Assessment and Triage System demonstrates the integration of multi-agent AI, Retrieval-Augmented Generation, vector databases, and machine learning within a single application.
 
-2. Specialty-Filtered Vector Search
+By combining natural-language symptom analysis, clarification, medical knowledge retrieval, safety assessment, and Random Forest-based disease-category prediction, the project explores a structured approach to preliminary medical information systems.
 
-ChromaDB metadata filtering limits retrieval to the relevant medical specialty.
+The implementation also incorporates dedicated evaluation datasets, model validation experiments, robustness analysis, and offline safety testing.
 
-This helps reduce irrelevant document retrieval and improves retrieval precision.
-
-3. Anti-Hallucination Constraints
-
-The system is designed to avoid inventing unsupported medical relationships.
-
-When a reported symptom is not supported by the retrieved context, the system can explicitly state that the available source material does not provide evidence for that relationship.
-
-4. Modular Agent Architecture
-
-Each agent has a specific responsibility:
-
-Symptom Agent
-      ↓
-Clarification Agent
-      ↓
-Safety/Triage Agent
-      ↓
-Specialty Router
-      ↓
-RAG Retrieval
-      ↓
-Final Response
-
-This modular architecture makes the system easier to test, debug, and extend.
-
-📊 Current Medical Knowledge Coverage
-
-The current knowledge base contains information related to:
-
-Infectious Diseases
-Malaria
-Dengue
-Influenza
-Typhoid
-Common Cold
-Neurology
-Migraine
-Respiratory Diseases
-Asthma
-Pneumonia
-
-The knowledge base can be expanded by adding additional verified medical documents and assigning appropriate specialty metadata.
-
-🛠️ Technologies Used
-Technology	Purpose
-Python	Core programming language
-LangChain	RAG and document processing framework
-ChromaDB	Vector database
-Sentence Transformers	Text embedding generation
-Groq	LLM inference
-Streamlit	Web interface
-python-dotenv	Environment variable management
-WHO Fact Sheets	Medical knowledge source
-📁 Important Components
-rag/rag_pipeline.py
-
-Responsible for:
-
-Loading medical documents
-Splitting documents into chunks
-Generating embeddings
-Creating/updating the ChromaDB vector store
-Performing similarity retrieval
-Applying specialty-based filtering
-agents/symptom_agent.py
-
-Responsible for:
-
-Extracting symptoms
-Identifying duration
-Identifying severity
-Structuring user input
-agents/clarification_agent.py
-
-Responsible for:
-
-Detecting missing information
-Identifying clinical information gaps
-Generating clarification questions
-agents/specialty_router.py
-
-Responsible for:
-
-Classifying symptoms into a medical specialty
-Routing the query toward the appropriate knowledge domain
-agents/Safety/triage_agent.py
-
-Responsible for:
-
-Detecting potential emergency red flags
-Performing safety checks
-Determining whether urgent escalation advice is required
-agents/interactive_agent.py
-
-Responsible for:
-
-Coordinating the different agents
-Running the terminal-based workflow
-Connecting the individual components into an agentic pipeline
-app/main.py
-
-Responsible for:
-
-Streamlit user interface
-User symptom input
-Displaying the structured system response
-🧪 Example Workflow
-
-Example user input:
-
-I have fever, chills, headache and body pain for the last three days.
-
-The system processes the input as:
-
-User Input
-    ↓
-Symptom Agent
-    ↓
-Symptoms:
-- Fever
-- Chills
-- Headache
-- Body pain
-    ↓
-Duration:
-- Three days
-    ↓
-Clarification Agent
-    ↓
-Identifies missing information
-    ↓
-Safety/Triage Agent
-    ↓
-Checks for red flags
-    ↓
-Specialty Router
-    ↓
-Infectious Diseases
-    ↓
-ChromaDB
-    ↓
-WHO-based relevant documents
-    ↓
-Grounded Final Response
-🔐 Security Considerations
-
-The project uses an API key for LLM access.
-
-The following practices should be followed:
-
-Store API keys in .env.
-Do not hard-code API keys in Python files.
-Do not commit .env to GitHub.
-Add .env to .gitignore.
-Do not expose API keys in screenshots or project demonstrations.
-🔮 Future Scope
-
-The system can be extended with:
-
-Additional WHO medical knowledge documents
-More medical specialties
-Improved clarification questions
-More comprehensive emergency red-flag detection
-LangGraph-based agent orchestration
-Conversation memory
-Patient history tracking
-FastAPI backend
-Improved Streamlit interface
-Structured JSON responses
-Additional evaluation datasets
-Retrieval accuracy evaluation
-Response quality evaluation
-Authentication and user management
-⚠️ Medical Disclaimer
-
-This project is an academic prototype designed for research and educational purposes only.
-
-It does not provide confirmed medical diagnoses, treatment prescriptions, or formal clinical advice.
-
-The system should not be used as a substitute for a qualified healthcare professional.
-
-Users experiencing serious or emergency symptoms should seek appropriate professional medical care immediately.
-
-👩‍💻 Project Purpose
-
-The primary objective of this project is to demonstrate how Agentic AI, Retrieval-Augmented Generation (RAG), vector databases, LLMs, and specialized AI agents can be combined to build a safety-aware medical information assistant.
-
-The project focuses on:
-
-Agentic AI
-     +
-Multi-Agent Architecture
-     +
-RAG
-     +
-ChromaDB
-     +
-WHO Knowledge
-     +
-LLM
-     +
-Safety Triage
-     =
-Grounded Medical Information Assistant
-⭐ Conclusion
-
-The Agentic AI Medical Diagnosis & Triage Assistant demonstrates a modular approach to building an AI-based medical information system.
-
-By combining specialized agents, WHO-grounded retrieval, ChromaDB vector search, specialty routing, and safety checks, the project aims to provide structured and source-grounded responses while reducing unsupported medical claims.
-
-The architecture is designed to be modular and extensible, allowing additional diseases, agents, medical knowledge sources, evaluation methods, and user-interface capabilities to be incorporated in future versions.
+The project provides a foundation for further research into reliable, explainable, and safety-aware AI-assisted medical information systems.
