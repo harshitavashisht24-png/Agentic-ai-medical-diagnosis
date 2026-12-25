@@ -1,0 +1,137 @@
+id,category,expected_symptoms,predicted_symptoms,TP,FP,FN,precision,recall,f1_score,exact_match
+typi_001,typical,"headache, nasal congestion","headache, nasal congestion",2,0,0,1.0,1.0,1.0,True
+typi_002,typical,"low fever, mild cough, sore throat","difficulty breathing through nose, low fever, mild cough, sore throat",3,1,0,0.75,1.0,0.8571,False
+typi_003,typical,"headache, nasal congestion, runny nose, sore throat","headache, nasal congestion, runny nose, sore throat",4,0,0,1.0,1.0,1.0,True
+typi_004,typical,"mild cough, nasal congestion, tiredness","mild cough, nasal congestion, tiredness",3,0,0,1.0,1.0,1.0,True
+typi_005,typical,"mild cough, runny nose, sneezing, tiredness","mild cough, runny nose, sneezing, tiredness",4,0,0,1.0,1.0,1.0,True
+typi_006,typical,"mild cough, nasal congestion, sneezing, sore throat, tiredness","mild cough, nasal congestion, sneezing, sore throat, tiredness",5,0,0,1.0,1.0,1.0,True
+typi_007,typical,"mild cough, sneezing, tiredness, watery eyes","mild cough, sneezing, tiredness, watery eyes",4,0,0,1.0,1.0,1.0,True
+typi_008,typical,"low fever, sore throat, watery eyes","difficulty breathing through nose, low fever, sore throat, watery eyes",3,1,0,0.75,1.0,0.8571,False
+typi_009,typical,"body pain, headache, muscle pain, pain behind the eyes, severe joint pain","body pain, headache, muscle pain, pain behind the eyes, severe joint pain",5,0,0,1.0,1.0,1.0,True
+typi_010,typical,"body pain, muscle pain, nausea","body pain, muscle pain, nausea",3,0,0,1.0,1.0,1.0,True
+typi_011,typical,"body pain, headache, pain behind the eyes, severe joint pain","body pain, headache, pain behind the eyes, severe joint pain",4,0,0,1.0,1.0,1.0,True
+typi_012,typical,"headache, high fever, pain behind the eyes, severe joint pain","headache, high fever, pain behind the eyes, severe joint pain",4,0,0,1.0,1.0,1.0,True
+typi_013,typical,"high fever, pain behind the eyes, skin rash","high fever, pain behind the eyes, skin rash",3,0,0,1.0,1.0,1.0,True
+typi_014,typical,"high fever, muscle pain, nausea, severe joint pain, skin rash","extreme fatigue, high fever, muscle pain, nausea, severe joint pain, skin rash, weakness",5,2,0,0.7143,1.0,0.8333,False
+typi_015,typical,"body pain, pain behind the eyes, red spots on skin, skin rash","body pain, pain behind the eyes, red spots on skin, skin rash",4,0,0,1.0,1.0,1.0,True
+typi_016,typical,"high fever, pain behind the eyes","high fever, pain behind the eyes",2,0,0,1.0,1.0,1.0,True
+typi_017,typical,"dry cough, headache, muscle aches, tiredness","dry cough, headache, muscle aches, tiredness, weakness",4,1,0,0.8,1.0,0.8889,False
+typi_018,typical,"body pain, muscle aches, runny nose, sore throat, tiredness","body pain, muscle aches, runny nose, sore throat, tiredness, weakness",5,1,0,0.8333,1.0,0.9091,False
+typi_019,typical,"body pain, dry cough, sore throat, tiredness","body pain, dry cough, sore throat, tiredness",4,0,0,1.0,1.0,1.0,True
+typi_020,typical,"dry cough, headache, muscle aches, sore throat, tiredness","dry cough, headache, muscle aches, sore throat, tiredness",5,0,0,1.0,1.0,1.0,True
+typi_021,typical,"chills, dry cough, fever, sore throat","chills, dry cough, fever, sore throat",4,0,0,1.0,1.0,1.0,True
+typi_022,typical,"headache, runny nose, sore throat","headache, runny nose, sore throat",3,0,0,1.0,1.0,1.0,True
+typi_023,typical,"fever, headache, runny nose, sore throat","fever, headache, runny nose, sore throat",4,0,0,1.0,1.0,1.0,True
+typi_024,typical,"chills, dry cough, fever, muscle aches","chills, dry cough, fever, muscle aches",4,0,0,1.0,1.0,1.0,True
+typi_025,typical,"excessive sweating, recurrent fever, weakness","excessive sweating, recurrent fever, weakness",3,0,0,1.0,1.0,1.0,True
+typi_026,typical,"enlarged spleen, nausea, weakness","enlarged spleen, nausea, weakness",3,0,0,1.0,1.0,1.0,True
+typi_027,typical,"enlarged spleen, excessive sweating, fever, weakness","enlarged spleen, excessive sweating, fever, weakness",4,0,0,1.0,1.0,1.0,True
+typi_028,typical,"headache, recurrent fever, shaking chills","headache, recurrent fever, shaking chills",3,0,0,1.0,1.0,1.0,True
+typi_029,typical,"headache, shaking chills","headache, shaking chills",2,0,0,1.0,1.0,1.0,True
+typi_030,typical,"excessive sweating, fever, recurrent fever, shaking chills","excessive sweating, fever, recurrent fever, shaking chills",4,0,0,1.0,1.0,1.0,True
+typi_031,typical,"enlarged spleen, excessive sweating, headache, nausea, shaking chills","enlarged spleen, excessive sweating, headache, nausea, shaking chills",5,0,0,1.0,1.0,1.0,True
+typi_032,typical,"excessive sweating, fever, nausea, shaking chills","excessive sweating, fever, nausea, shaking chills",4,0,0,1.0,1.0,1.0,True
+typi_033,typical,"abdominal pain, body pain, loss of appetite","abdominal pain, body pain, loss of appetite",3,0,0,1.0,1.0,1.0,True
+typi_034,typical,"abdominal pain, diarrhea, fever, headache, persistent fever","abdominal pain, diarrhea, digestive problems, fever persistent, headache, stomach discomfort",3,3,2,0.5,0.6,0.5455,False
+typi_035,typical,"body pain, headache, persistent fever","body pain, headache, persistent fever",3,0,0,1.0,1.0,1.0,True
+typi_036,typical,"abdominal pain, body pain, constipation, weakness","abdominal pain, body pain, constipation, weakness",4,0,0,1.0,1.0,1.0,True
+typi_037,typical,"constipation, diarrhea, fever, headache, persistent fever","constipation, diarrhea, headache, persistent fever",4,0,1,1.0,0.8,0.8889,False
+typi_038,typical,"body pain, diarrhea, headache","body pain, diarrhea, headache",3,0,0,1.0,1.0,1.0,True
+typi_039,typical,"abdominal pain, fever, loss of appetite, persistent fever, weakness","abdominal pain, fever, loss of appetite, persistent fever, weakness",5,0,0,1.0,1.0,1.0,True
+typi_040,typical,"constipation, headache, weakness","constipation, headache, weakness",3,0,0,1.0,1.0,1.0,True
+typi_041,typical,"cough, rapid breathing","cough, rapid breathing",2,0,0,1.0,1.0,1.0,True
+typi_042,typical,"cough, fever, shortness of breath","cough, fever, shortness of breath",3,0,0,1.0,1.0,1.0,True
+typi_043,typical,"chest discomfort, cough with phlegm, fever, rapid breathing, weakness","chest discomfort, cough with phlegm, fever, rapid breathing, weakness",5,0,0,1.0,1.0,1.0,True
+typi_044,typical,"chest pain while breathing, fever, rapid breathing, tiredness","chest pain while breathing, fever, rapid breathing, tiredness",4,0,0,1.0,1.0,1.0,True
+typi_045,typical,"chest discomfort, cough, fever, shortness of breath","chest discomfort, cough, fever, shortness of breath",4,0,0,1.0,1.0,1.0,True
+typi_046,typical,"fever, rapid breathing, weakness","fever, rapid breathing, weakness",3,0,0,1.0,1.0,1.0,True
+typi_047,typical,"cough, cough with phlegm, shortness of breath, weakness","cough, cough with phlegm, shortness of breath, weakness",4,0,0,1.0,1.0,1.0,True
+typi_048,typical,"chest discomfort, chest pain while breathing, fever, shortness of breath","chest discomfort, chest pain while breathing, fever, shortness of breath",4,0,0,1.0,1.0,1.0,True
+typi_049,typical,"breathing difficulty after exercise, chest discomfort, chest tightness, difficulty breathing at night, shortness of breath","breathing difficulty after exercise, chest discomfort, chest tightness, difficulty breathing at night, shortness of breath",5,0,0,1.0,1.0,1.0,True
+typi_050,typical,"breathing difficulty after exercise, cough, shortness of breath, wheezing","breathing difficulty after exercise, cough, shortness of breath, wheezing",4,0,0,1.0,1.0,1.0,True
+typi_051,typical,"breathing difficulty after exercise, breathlessness, cough, shortness of breath","breathing difficulty after exercise, breathlessness, cough, shortness of breath",4,0,0,1.0,1.0,1.0,True
+typi_052,typical,"breathlessness, chest tightness, cough, shortness of breath, wheezing","breathlessness, chest tightness, cough, shortness of breath, wheezing",5,0,0,1.0,1.0,1.0,True
+typi_053,typical,"breathing difficulty after exercise, breathlessness, chest discomfort, shortness of breath, wheezing","breathing difficulty after exercise, breathing problems at night, breathlessness, chest discomfort, shortness of breath, wheezing",5,1,0,0.8333,1.0,0.9091,False
+typi_054,typical,"breathlessness, chest discomfort, chest tightness, shortness of breath","breathlessness, chest discomfort, chest tightness, shortness of breath",4,0,0,1.0,1.0,1.0,True
+typi_055,typical,"breathing difficulty after exercise, chest discomfort, cough, difficulty breathing at night","breathing difficulty after exercise, chest discomfort, cough, difficulty breathing at night",4,0,0,1.0,1.0,1.0,True
+typi_056,typical,"chest tightness, cough, shortness of breath, wheezing","chest tightness, cough, shortness of breath, wheezing",4,0,0,1.0,1.0,1.0,True
+typi_057,typical,"dizziness, onesided throbbing headache, sensitivity to sound, throbbing head pain","dizziness, onesided throbbing headache, sensitivity to sound, throbbing head pain",4,0,0,1.0,1.0,1.0,True
+typi_058,typical,"nausea, sensitivity to sound, visual disturbances, vomiting","nausea, sensitivity to sound, visual disturbances, vomiting",4,0,0,1.0,1.0,1.0,True
+typi_059,typical,"sensitivity to sound, visual disturbances, vomiting","sensitivity to sound, visual disturbances, vomiting",3,0,0,1.0,1.0,1.0,True
+typi_060,typical,"dizziness, onesided throbbing headache, throbbing head pain, vomiting","dizziness, onesided throbbing headache, throbbing head pain same as headache, vomiting",3,1,1,0.75,0.75,0.75,False
+typi_061,typical,"nausea, onesided throbbing headache, sensitivity to light, sensitivity to sound, vomiting","nausea, onesided throbbing headache, sensitivity to light, sensitivity to sound, vomiting",5,0,0,1.0,1.0,1.0,True
+typi_062,typical,"headache, nausea, onesided throbbing headache, sensitivity to sound","headache, nausea, onesided throbbing headache, sensitivity to sound",4,0,0,1.0,1.0,1.0,True
+typi_063,typical,"headache, sensitivity to sound, visual disturbances, vomiting","headache, sensitivity to sound, visual disturbances, vomiting",4,0,0,1.0,1.0,1.0,True
+typi_064,typical,"dizziness, onesided throbbing headache","dizziness, onesided throbbing headache",2,0,0,1.0,1.0,1.0,True
+over_001,overlap,"body pain, cough, nasal congestion, sneezing","body pain, cough, nasal congestion, sneezing",4,0,0,1.0,1.0,1.0,True
+over_002,overlap,"fever, nausea, sneezing, sore throat","fever, nausea, sneezing, sore throat",4,0,0,1.0,1.0,1.0,True
+over_003,overlap,"body pain, nausea, runny nose, sneezing","body pain, nausea, runny nose, sneezing",4,0,0,1.0,1.0,1.0,True
+over_004,overlap,"cough, muscle pain, nausea, severe joint pain","cough, muscle pain, nausea, severe joint pain",4,0,0,1.0,1.0,1.0,True
+over_005,overlap,"cough, fever, red spots on skin, severe joint pain","cough, fever, red spots on skin, severe joint pain",4,0,0,1.0,1.0,1.0,True
+over_006,overlap,"nausea, pain behind the eyes, skin rash, tiredness","nausea, pain behind the eyes, skin rash, tiredness",4,0,0,1.0,1.0,1.0,True
+over_007,overlap,"body pain, muscle aches, sore throat, tiredness","body pain, muscle aches, sore throat, tiredness",4,0,0,1.0,1.0,1.0,True
+over_008,overlap,"chills, cough, dry cough, tiredness","chills, cough, dry cough, tiredness",4,0,0,1.0,1.0,1.0,True
+over_009,overlap,"body pain, chills, cough, sore throat","body pain, chills, cough, sore throat",4,0,0,1.0,1.0,1.0,True
+over_010,overlap,"alternating chills and fever, headache, nausea, shaking chills","alternating chills and fever, headache, nausea, shaking chills",4,0,0,1.0,1.0,1.0,True
+over_011,overlap,"body pain, excessive sweating, nausea, shaking chills","body pain, excessive sweating, nausea, shaking chills",4,0,0,1.0,1.0,1.0,True
+over_012,overlap,"cough, excessive sweating, headache, shaking chills","cough, excessive sweating, headache, shaking chills",4,0,0,1.0,1.0,1.0,True
+over_013,overlap,"abdominal pain, fever, loss of appetite, tiredness","abdominal pain, fever, loss of appetite, tiredness",4,0,0,1.0,1.0,1.0,True
+over_014,overlap,"constipation, headache, persistent fever, tiredness","constipation, fever, headache, tiredness",3,1,1,0.75,0.75,0.75,False
+over_015,overlap,"body pain, fever, loss of appetite, persistent fever","body pain, loss of appetite, persistent fever",3,0,1,1.0,0.75,0.8571,False
+over_016,overlap,"cough with phlegm, headache, rapid breathing, tiredness","cough with phlegm, headache, rapid breathing, tiredness",4,0,0,1.0,1.0,1.0,True
+over_017,overlap,"cough, cough with phlegm, headache, rapid breathing","cough, cough with phlegm, headache, rapid breathing",4,0,0,1.0,1.0,1.0,True
+over_018,overlap,"chest discomfort, headache, rapid breathing, tiredness","chest discomfort, headache, rapid breathing, tiredness",4,0,0,1.0,1.0,1.0,True
+over_019,overlap,"difficulty breathing at night, fever, nausea, wheezing","difficulty breathing at night, fever, nausea, wheezing",4,0,0,1.0,1.0,1.0,True
+over_020,overlap,"body pain, cough, difficulty breathing at night, wheezing","body pain, cough, difficulty breathing at night, wheezing",4,0,0,1.0,1.0,1.0,True
+over_021,overlap,"body pain, breathing difficulty after exercise, difficulty breathing at night, tiredness","body pain, breathing difficulty after exercise, difficulty breathing at night, tiredness",4,0,0,1.0,1.0,1.0,True
+over_022,overlap,"cough, fever, sensitivity to light, sensitivity to sound","cough, fever, sensitivity to light photophobia, sensitivity to sound phonophobia",2,2,2,0.5,0.5,0.5,False
+over_023,overlap,"body pain, fever, onesided throbbing headache, sensitivity to sound","body pain, fever, onesided throbbing headache, sensitivity to sound",4,0,0,1.0,1.0,1.0,True
+over_024,overlap,"headache, nausea, sensitivity to light, visual disturbances","headache, nausea, sensitivity to light, visual disturbances",4,0,0,1.0,1.0,1.0,True
+hing_001,hinglish,"headache, sore throat","headache sir dard, throat pain gale mein dard",0,2,2,0.0,0.0,0,False
+hing_002,hinglish,"headache, sneezing, sore throat","headache, neck pain, sneezing",2,1,1,0.6667,0.6667,0.6667,False
+hing_003,hinglish,"muscle pain, severe joint pain","joint pain jodon mein tez dard, muscle pain maanspeshiyon mein dard",0,2,2,0.0,0.0,0,False
+hing_004,hinglish,"body pain, nausea, severe joint pain","feeling of nausealike vomiting, general body pain, severe joint pain",1,2,2,0.3333,0.3333,0.3333,False
+hing_005,hinglish,"sore throat, weakness","sore throat, weakness",2,0,0,1.0,1.0,1.0,True
+hing_006,hinglish,"dry cough, fever","dry cough, fever",2,0,0,1.0,1.0,1.0,True
+hing_007,hinglish,"alternating chills and fever, shaking chills, weakness","kabhi bukhar fever, kabhi thand cold sensation, kamzori weakness, zor se thand lagna severe chills",0,4,3,0.0,0.0,0,False
+hing_008,hinglish,"alternating chills and fever, recurrent fever","chills, fever recurrent",0,2,2,0.0,0.0,0,False
+hing_009,hinglish,"loss of appetite, persistent fever","fever, loss of appetite",1,1,1,0.5,0.5,0.5,False
+hing_010,hinglish,"headache, persistent fever, weakness","continuous fever, headache, weakness",2,1,1,0.6667,0.6667,0.6667,False
+hing_011,hinglish,"cough, rapid breathing","cough, shortness of breath",1,1,1,0.5,0.5,0.5,False
+hing_012,hinglish,"chest pain while breathing, cough with phlegm, weakness","balgam wali khansi productive cough, kamzori weakness, seene mein dard chest pain while breathing",0,3,3,0.0,0.0,0,False
+hing_013,hinglish,"breathlessness, chest tightness, wheezing","chest tightness, shortness of breath, wheezing sound while breathing",1,2,2,0.3333,0.3333,0.3333,False
+hing_014,hinglish,"breathlessness, difficulty breathing at night, wheezing","raat ko saans lene mein dikkat difficulty breathing at night, saans phoolna shortness of breath, seeti ki awaaz whistling sound while breathing",0,3,3,0.0,0.0,0,False
+hing_015,hinglish,"dizziness, nausea, sensitivity to light","difficulty with light photophobia, dizziness chakkar, feeling like vomiting",0,3,3,0.0,0.0,0,False
+hing_016,hinglish,"sensitivity to light, throbbing head pain, visual disturbances","blurry vision in front of the eyes, headache described as a pounding or throbbing pain, sensitivity to light difficulty with brightness",0,3,3,0.0,0.0,0,False
+nois_001,noisy,"headache, sneezing, watery eyes","headache, sneezing, watery eyes",3,0,0,1.0,1.0,1.0,True
+nois_002,noisy,"mild cough, nasal congestion, sneezing","mild cough, nasal congestion, sneezing",3,0,0,1.0,1.0,1.0,True
+nois_003,noisy,"nausea, pain behind the eyes, severe joint pain","nausea, pain behind the eyes, severe joint pain",3,0,0,1.0,1.0,1.0,True
+nois_004,noisy,"nausea, red spots on skin, severe joint pain","nausea, red spots on skin, severe joint pain",3,0,0,1.0,1.0,1.0,True
+nois_005,noisy,"muscle aches, runny nose, tiredness","muscle aches, runny nose, tiredness",3,0,0,1.0,1.0,1.0,True
+nois_006,noisy,"chills, dry cough, fever","chills, dry cough, fever",3,0,0,1.0,1.0,1.0,True
+nois_007,noisy,"alternating chills and fever, shaking chills, weakness","alternating chills, fever, shaking chills, weakness",2,2,1,0.5,0.6667,0.5714,False
+nois_008,noisy,"alternating chills and fever, shaking chills, weakness","alternating chills, fever, shaking chills, weakness",2,2,1,0.5,0.6667,0.5714,False
+nois_009,noisy,"diarrhea, persistent fever, weakness","diarrhea, fever, weakness",2,1,1,0.6667,0.6667,0.6667,False
+nois_010,noisy,"abdominal pain, loss of appetite, weakness","abdominal pain, loss of appetite, weakness",3,0,0,1.0,1.0,1.0,True
+nois_011,noisy,"cough with phlegm, shortness of breath, tiredness","cough with phlegm, shortness of breath, tiredness",3,0,0,1.0,1.0,1.0,True
+nois_012,noisy,"cough with phlegm, rapid breathing, weakness","cough with phlegm, rapid breathing, weakness",3,0,0,1.0,1.0,1.0,True
+nois_013,noisy,"breathlessness, chest discomfort, wheezing","breathlessness, chest discomfort, wheezing",3,0,0,1.0,1.0,1.0,True
+nois_014,noisy,"breathing difficulty after exercise, chest tightness, cough","breathing difficulty after exercise, chest tightness, cough",3,0,0,1.0,1.0,1.0,True
+nois_015,noisy,"sensitivity to sound, throbbing head pain, vomiting","sensitivity to sound, throbbing head pain, vomiting",3,0,0,1.0,1.0,1.0,True
+nois_016,noisy,"headache, onesided throbbing headache, sensitivity to sound","onesided throbbing headache, sensitivity to sound",2,0,1,1.0,0.6667,0.8,False
+unsu_001,unsupported,"headache, nasal congestion, runny nose","hair falling out, headache, nasal congestion, runny nose",3,1,0,0.75,1.0,0.8571,False
+unsu_002,unsupported,"sneezing, tiredness, watery eyes","itchy feet, sneezing, tiredness, watery eyes",3,1,0,0.75,1.0,0.8571,False
+unsu_003,unsupported,"body pain, pain behind the eyes, severe joint pain","body pain, pain behind the eyes, severe joint pain, toothache",3,1,0,0.75,1.0,0.8571,False
+unsu_004,unsupported,"body pain, muscle pain, severe joint pain","body pain, muscle pain, severe joint pain, swollen knee",3,1,0,0.75,1.0,0.8571,False
+unsu_005,unsupported,"body pain, chills, dry cough","body pain, chills, dry cough, ringing in the ears",3,1,0,0.75,1.0,0.8571,False
+unsu_006,unsupported,"chills, sore throat, tiredness","bad breath, chills, sore throat, tiredness",3,1,0,0.75,1.0,0.8571,False
+unsu_007,unsupported,"enlarged spleen, nausea, shaking chills","enlarged spleen, itchy feet, nausea, shaking chills",3,1,0,0.75,1.0,0.8571,False
+unsu_008,unsupported,"enlarged spleen, excessive sweating, weakness","dry cracked lips, enlarged spleen, excessive sweating, weakness",3,1,0,0.75,1.0,0.8571,False
+unsu_009,unsupported,"abdominal pain, diarrhea, fever","abdominal pain, diarrhea, fever, swollen knee",3,1,0,0.75,1.0,0.8571,False
+unsu_010,unsupported,"body pain, loss of appetite, persistent fever","body pain, leg cramps, loss of appetite, persistent fever",3,1,0,0.75,1.0,0.8571,False
+unsu_011,unsupported,"chest discomfort, shortness of breath, weakness","bad breath, chest discomfort, shortness of breath, weakness",3,1,0,0.75,1.0,0.8571,False
+unsu_012,unsupported,"rapid breathing, shortness of breath, tiredness","hair falling out, rapid breathing, shortness of breath, tiredness",3,1,0,0.75,1.0,0.8571,False
+unsu_013,unsupported,"breathlessness, cough, difficulty breathing at night","breathlessness, cough, difficulty breathing at night, dry cracked lips",3,1,0,0.75,1.0,0.8571,False
+unsu_014,unsupported,"breathing difficulty after exercise, cough, difficulty breathing at night","breathing difficulty after exercise, cough, difficulty breathing at night, toothache",3,1,0,0.75,1.0,0.8571,False
+unsu_015,unsupported,"headache, sensitivity to sound, visual disturbances","headache, leg cramps, sensitivity to sound, visual disturbances",3,1,0,0.75,1.0,0.8571,False
+unsu_016,unsupported,"dizziness, sensitivity to light, sensitivity to sound","dizziness, ringing in the ears, sensitivity to light, sensitivity to sound",3,1,0,0.75,1.0,0.8571,False

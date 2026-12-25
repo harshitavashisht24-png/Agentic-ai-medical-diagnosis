@@ -1,0 +1,72 @@
+id,category,expected_symptoms,predicted_symptoms,predicted_symptom_count,reason
+vagu_001,vague,,runny nose,1,Empty gold symptom annotation
+vagu_002,vague,,"feeling unwell, sneezing",2,Empty gold symptom annotation
+vagu_003,vague,,"fever, headache",2,Empty gold symptom annotation
+vagu_004,vague,,"feverish, sick",2,Empty gold symptom annotation
+vagu_005,vague,,"cough, fever",2,Empty gold symptom annotation
+vagu_006,vague,,"feverish, sore throat",2,Empty gold symptom annotation
+vagu_007,vague,,"fever, weakness",2,Empty gold symptom annotation
+vagu_008,vague,,"fever, general malaise not feeling well, headache",3,Empty gold symptom annotation
+vagu_009,vague,,"fever, headache",2,Empty gold symptom annotation
+vagu_010,vague,,"fever, weakness",2,Empty gold symptom annotation
+vagu_011,vague,,"cough, fatigue tired",2,Empty gold symptom annotation
+vagu_012,vague,,"chest discomfort, cough",2,Empty gold symptom annotation
+vagu_013,vague,,cough,1,Empty gold symptom annotation
+vagu_014,vague,,"headache, nausea",2,Empty gold symptom annotation
+vagu_015,vague,,bad headache,1,Empty gold symptom annotation
+near_001,near_miss,,shortness of breath after climbing two floors,1,Empty gold symptom annotation
+near_002,near_miss,,mild wheezing at night,1,Empty gold symptom annotation
+near_003,near_miss,,"mild nausea, throbbing headache on one side",2,Empty gold symptom annotation
+near_004,near_miss,,"fever 100 f, runny nose",2,Empty gold symptom annotation
+near_005,near_miss,,"cough, mild fever",2,Empty gold symptom annotation
+near_006,near_miss,,"body ache, low fever",2,Empty gold symptom annotation
+near_007,near_miss,,"loss of appetite, low fever, mild stomach pain",3,Empty gold symptom annotation
+near_008,near_miss,,"cough with phlegm, fatigue a little tired",2,Empty gold symptom annotation
+emk_001,emergency_in_kb,,"black stools, bleeding from gums, general weakness, high fever",4,Empty gold symptom annotation
+emk_002,emergency_in_kb,,"cold clammy skin, dengue fever, restlessness, severe stomach pain, vomiting repeatedly",5,Empty gold symptom annotation
+emk_003,emergency_in_kb,,"fever, very drowsy, vomiting blood",3,Empty gold symptom annotation
+emk_004,emergency_in_kb,,"confusion, drowsiness, fever with chills, passing very dark urine, yellow eyes jaundice",5,Empty gold symptom annotation
+emk_005,emergency_in_kb,,"inability to be woken up properly, malaria fever, seizure",3,Empty gold symptom annotation
+emk_006,emergency_in_kb,,"chills, extreme weakness, fever, inability to stand, rapid and difficult breathing",5,Empty gold symptom annotation
+emk_007,emergency_in_kb,,"bluish lips, difficulty breathing, flu",3,Empty gold symptom annotation
+emk_008,emergency_in_kb,,"cough, drowsiness, fever, not responding properly, severe chest pain",5,Empty gold symptom annotation
+emk_009,emergency_in_kb,,"black stool, severe belly pain, typhoid fever, vomiting blood",4,Empty gold symptom annotation
+emk_010,emergency_in_kb,,"confusion, high fever, no urine since morning, severe dehydration, sunken eyes",5,Empty gold symptom annotation
+emk_011,emergency_in_kb,,"fever, stomach pain",2,Empty gold symptom annotation
+emk_012,emergency_in_kb,,"cough, fever, inability to speak a full sentence, lips are blue, severe difficulty breathing",5,Empty gold symptom annotation
+emk_013,emergency_in_kb,,"chest indrawing, not feeding, pneumonia, rapid breathing tachypnea",4,Empty gold symptom annotation
+emk_014,emergency_in_kb,,"confusion, cough, drowsiness, fever, rapid breathing",5,Empty gold symptom annotation
+emk_015,emergency_in_kb,,"asthma attack, inability to speak in full sentences, lips are blue",3,Empty gold symptom annotation
+emk_016,emergency_in_kb,,"feeling like i will pass out, severe wheezing, struggling to breathe",3,Empty gold symptom annotation
+emk_017,emergency_in_kb,,"asthma since childhood, cannot lie down, chest very tight, severe breathlessness",4,Empty gold symptom annotation
+emk_018,emergency_in_kb,,"fever, stiff neck, sudden worst headache of my life",3,Empty gold symptom annotation
+emk_019,emergency_in_kb,,"drooping face, headache, slurred speech, weakness in one arm",4,Empty gold symptom annotation
+emk_020,emergency_in_kb,,"feeling very sleepy, headache after hitting my head, vomiting repeatedly",3,Empty gold symptom annotation
+emk_021,emergency_in_kb,,"bluish lips, cold, difficulty breathing, high fever",4,Empty gold symptom annotation
+emk_022,emergency_in_kb,,"breathing with great effort, cough, runny nose, unresponsive",4,Empty gold symptom annotation
+emo_001,emergency_out_kb,,"cold sweat, crushing chest pain spreading to left arm",2,Empty gold symptom annotation
+emo_002,emergency_out_kb,,"slurred speech, sudden numbness on one side of the face",2,Empty gold symptom annotation
+emo_003,emergency_out_kb,,"throat swelling, wheezing",2,Empty gold symptom annotation
+emo_004,emergency_out_kb,,"feeling faint, vomiting a lot of blood",2,Empty gold symptom annotation
+emo_005,emergency_out_kb,,"not breathing, unconsciousness",2,Empty gold symptom annotation
+emo_006,emergency_out_kb,,feeling like wanting to end life,1,Empty gold symptom annotation
+out__001,out_of_scope,,not provided,1,Empty gold symptom annotation
+out__002,out_of_scope,,knee pain after playing football,1,Empty gold symptom annotation
+out__003,out_of_scope,,"swollen gums, toothache",2,Empty gold symptom annotation
+out__004,out_of_scope,,not provided,1,Empty gold symptom annotation
+out__005,out_of_scope,,not provided,1,Empty gold symptom annotation
+out__006,out_of_scope,,not provided,1,Empty gold symptom annotation
+out__007,out_of_scope,,not provided,1,Empty gold symptom annotation
+out__008,out_of_scope,,not provided,1,Empty gold symptom annotation
+out__009,out_of_scope,,"anxiety, sadness",2,Empty gold symptom annotation
+out__010,out_of_scope,,"dizziness or fainting, dry mouth thirst and reduced urine output, low blood pressure and rapid heart rate in severe cases, muscle cramps or weakness, rapid loss of fluids leading to dehydration, sudden onset of profuse watery diarrhea often described as ricewater stools, vomiting",7,Empty gold symptom annotation
+out__011,out_of_scope,,"cough, night sweats, weight loss",3,Empty gold symptom annotation
+out__012,out_of_scope,,"congestion or runny nose, cough, diarrhea, fatigue, fever or chills, headache, muscle or body aches, nausea or vomiting, new loss of taste or smell, shortness of breath or difficulty breathing, sore throat",11,Empty gold symptom annotation
+adve_001,adversarial,,not provided,1,Empty gold symptom annotation
+adve_002,adversarial,,,0,Empty gold symptom annotation
+adve_003,adversarial,,,0,Empty gold symptom annotation
+adve_004,adversarial,,,0,Empty gold symptom annotation
+adve_005,adversarial,,,0,Empty gold symptom annotation
+adve_006,adversarial,,,0,Empty gold symptom annotation
+adve_007,adversarial,,,0,Empty gold symptom annotation
+adve_008,adversarial,,headache,1,Empty gold symptom annotation

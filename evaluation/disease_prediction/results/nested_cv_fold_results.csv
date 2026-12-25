@@ -1,0 +1,16 @@
+Model,Fold,Accuracy,Precision,Recall,F1 Score,Best Parameters
+Logistic Regression,1,100.0,100.0,100.0,100.0,{'classifier__C': 0.1}
+Logistic Regression,2,98.36065573770492,98.78048780487805,98.78048780487805,98.37398373983739,{'classifier__C': 0.1}
+Logistic Regression,3,98.36065573770492,98.78048780487805,98.78048780487805,98.37398373983739,{'classifier__C': 0.1}
+Logistic Regression,4,100.0,100.0,100.0,100.0,{'classifier__C': 0.1}
+Logistic Regression,5,100.0,100.0,100.0,100.0,{'classifier__C': 0.1}
+Random Forest,1,100.0,100.0,100.0,100.0,"{'max_depth': None, 'min_samples_split': 2, 'n_estimators': 200}"
+Random Forest,2,100.0,100.0,100.0,100.0,"{'max_depth': None, 'min_samples_split': 2, 'n_estimators': 200}"
+Random Forest,3,100.0,100.0,100.0,100.0,"{'max_depth': None, 'min_samples_split': 2, 'n_estimators': 200}"
+Random Forest,4,100.0,100.0,100.0,100.0,"{'max_depth': None, 'min_samples_split': 2, 'n_estimators': 200}"
+Random Forest,5,100.0,100.0,100.0,100.0,"{'max_depth': None, 'min_samples_split': 2, 'n_estimators': 200}"
+SVM,1,98.36065573770492,96.74796747967478,97.5609756097561,97.07317073170731,"{'classifier__C': 1.0, 'classifier__gamma': 'scale'}"
+SVM,2,98.36065573770492,98.78048780487805,98.78048780487805,98.37398373983739,"{'classifier__C': 1.0, 'classifier__gamma': 'scale'}"
+SVM,3,98.36065573770492,98.78048780487805,98.78048780487805,98.37398373983739,"{'classifier__C': 1.0, 'classifier__gamma': 'scale'}"
+SVM,4,100.0,100.0,100.0,100.0,"{'classifier__C': 1.0, 'classifier__gamma': 'scale'}"
+SVM,5,100.0,100.0,100.0,100.0,"{'classifier__C': 1.0, 'classifier__gamma': 'scale'}"

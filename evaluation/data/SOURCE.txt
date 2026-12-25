@@ -1,0 +1,6 @@
+Symptom2Disease.csv (1,200 rows, 24 diseases, 50 per disease)
+Dataset author: Niyar R. Barman (Kaggle: niyarrbarman/symptom2disease)
+Copy used here: https://github.com/SayamAlt/Symptoms-Disease-Text-Classification
+Downloaded: 2026-12-25
+Check the licence on the Kaggle page before publishing or redistributing.
+The way the texts were collected is not documented. Do not describe them as patient records.

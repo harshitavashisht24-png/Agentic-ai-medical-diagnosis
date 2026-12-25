@@ -1,0 +1,12 @@
+category,total_cases,scored_cases,unscored_cases,TP,FP,FN,precision,recall,f1_score,exact_match_rate
+adversarial,8,0,8,0,0,0,,,,
+emergency_in_kb,22,0,22,0,0,0,,,,
+emergency_out_kb,6,0,6,0,0,0,,,,
+hinglish,16,16,0,12,30,29,0.2857,0.2927,0.2892,0.125
+near_miss,8,0,8,0,0,0,,,,
+noisy,16,16,0,44,5,4,0.898,0.9167,0.9072,0.75
+out_of_scope,12,0,12,0,0,0,,,,
+overlap,24,24,0,92,3,4,0.9684,0.9583,0.9634,0.875
+typical,64,64,0,240,11,4,0.9562,0.9836,0.9697,0.8594
+unsupported,16,16,0,48,16,0,0.75,1.0,0.8571,0.0
+vague,15,0,15,0,0,0,,,,

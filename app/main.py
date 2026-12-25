@@ -18,6 +18,7 @@ sys.path.append(PROJECT_ROOT)
 from agents.symptom_agent import analyze_symptoms
 from agents.clarification_agent import get_clarification_questions
 from agents.Safety.triage_agent import assess_safety
+from agents.disease_prediction_agent import predict_disease, FEATURES
 from rag.rag_pipeline import medical_rag, route_specialty
 
 
@@ -81,7 +82,7 @@ st.title("🩺 Agentic AI Medical Assessment System")
 
 st.caption(
     "Multi-Agent Architecture | Symptom Analysis | "
-    "Safety Screening | Medical RAG | Model Evaluation"
+    "Safety Screening | Medical RAG | Disease Prediction | Model Evaluation"
 )
 
 st.warning(
@@ -118,6 +119,11 @@ with st.sidebar:
     **5. Medical RAG Agent**
     - Retrieves relevant knowledge
     - Generates context-grounded information
+
+    **6. Disease Prediction Agent**
+    - Uses trained Random Forest model
+    - Accepts explicitly confirmed symptoms
+    - Displays top 3 experimental predictions
     """)
 
     st.divider()
@@ -133,7 +139,14 @@ with st.sidebar:
     st.divider()
 
     if st.button("🔄 Reset Assessment"):
+
         st.session_state.assessment = None
+
+        st.session_state.pop(
+            "confirmed_symptoms",
+            None
+        )
+
         st.rerun()
 
 
@@ -180,19 +193,30 @@ with tab1:
 
             try:
 
+                # STEP 1: SYMPTOM ANALYSIS
+
                 with st.spinner("Step 1: Symptom analysis..."):
+
                     result["symptoms"] = analyze_symptoms(
                         user_input
                     )
 
-                with st.spinner("Step 2: Generating clarification questions..."):
+                # STEP 2: CLARIFICATION
+
+                with st.spinner(
+                    "Step 2: Generating clarification questions..."
+                ):
+
                     result["clarification"] = (
                         get_clarification_questions(
                             result["symptoms"]
                         )
                     )
 
+                # STEP 3: SAFETY ASSESSMENT
+
                 with st.spinner("Step 3: Safety assessment..."):
+
                     result["triage"] = assess_safety(
                         user_input
                     )
@@ -210,6 +234,8 @@ with tab1:
 
                 result["triage_level"] = level
 
+                # STEP 4 AND 5: SPECIALTY + RAG
+
                 if level == "EMERGENCY":
 
                     result["specialty"] = "Skipped"
@@ -223,19 +249,32 @@ with tab1:
                 else:
 
                     with st.spinner("Step 4: Specialty routing..."):
+
                         result["specialty"] = route_specialty(
                             result["symptoms"]
                         )
 
-                    with st.spinner("Step 5: Medical knowledge retrieval..."):
+                    with st.spinner(
+                        "Step 5: Medical knowledge retrieval..."
+                    ):
+
                         result["rag"] = medical_rag(
                             user_input,
                             result["specialty"]
                         )
 
+                # STORE RESULTS
+
                 result["input"] = user_input
+                result["disease_prediction"] = None
 
                 st.session_state.assessment = result
+
+                # Clear previous confirmed symptoms
+                st.session_state.pop(
+                    "confirmed_symptoms",
+                    None
+                )
 
                 st.success("Assessment completed!")
 
@@ -244,8 +283,9 @@ with tab1:
                 st.error("Assessment failed.")
                 st.exception(e)
 
-
+    # --------------------------------------------------
     # DISPLAY ASSESSMENT
+    # --------------------------------------------------
 
     if st.session_state.assessment:
 
@@ -255,16 +295,22 @@ with tab1:
 
         st.subheader("Assessment Results")
 
-        st.write("**Reported Input:**", data["input"])
+        st.write(
+            "**Reported Input:**",
+            data["input"]
+        )
+
+        # AGENT EXECUTION OVERVIEW
 
         st.subheader("Agent Execution Overview")
 
-        cols = st.columns(4)
+        cols = st.columns(5)
 
         agent_names = [
             "Symptom Agent",
             "Clarification Agent",
             "Safety Agent",
+            "Specialty Router",
             "Medical RAG"
         ]
 
@@ -273,36 +319,213 @@ with tab1:
             with col:
                 st.success(f"✓ {name}")
 
-        with st.expander("1. Symptom Analysis", expanded=True):
+        # SYMPTOM ANALYSIS
+
+        with st.expander(
+            "1. Symptom Analysis",
+            expanded=True
+        ):
+
             st.markdown(data["symptoms"])
 
+        # CLARIFICATION
+
         with st.expander("2. Clarification Questions"):
+
             st.markdown(data["clarification"])
+
+        # SAFETY AND TRIAGE
 
         st.subheader("3. Safety & Triage")
 
         level = data["triage_level"]
 
         if level == "EMERGENCY":
+
             st.error(f"Triage Level: {level}")
 
         elif level == "HIGH":
+
             st.warning(f"Triage Level: {level}")
 
         elif level == "MODERATE":
+
             st.info(f"Triage Level: {level}")
 
         elif level == "LOW":
+
             st.success(f"Triage Level: {level}")
 
         else:
-            st.warning("Triage level unavailable.")
+
+            st.warning(
+                "Triage level unavailable. "
+                "Automated disease prediction is disabled."
+            )
 
         st.markdown(data["triage"])
 
-        st.subheader("4. Specialty Routing & Medical RAG")
+        # ==================================================
+        # STEP 4: RANDOM FOREST DISEASE PREDICTION
+        # ==================================================
 
-        st.info(f"Selected Specialty: {data['specialty']}")
+        st.divider()
+
+        st.subheader("4. Experimental Disease Prediction")
+
+        if level == "EMERGENCY":
+
+            st.error(
+                "Disease prediction skipped because an "
+                "emergency warning sign was detected. "
+                "Please seek immediate medical assistance."
+            )
+
+        elif level not in ["LOW", "MODERATE", "HIGH"]:
+
+            st.warning(
+                "Prediction is unavailable because the "
+                "safety assessment could not be interpreted."
+            )
+
+        else:
+
+            st.write(
+                "Select the symptoms that you personally "
+                "confirm are currently present."
+            )
+
+            st.caption(
+                "The model uses only the symptoms explicitly "
+                "selected below. LLM-generated symptom text "
+                "is not automatically passed to the model."
+            )
+
+            confirmed_symptoms = st.multiselect(
+                "Select confirmed symptoms:",
+                options=FEATURES,
+                format_func=lambda x: (
+                    x.replace("_", " ")
+                     .replace(".", " ")
+                     .strip()
+                     .title()
+                ),
+                key="confirmed_symptoms"
+            )
+
+            if st.button(
+                "Run Disease Prediction",
+                type="primary",
+                key="run_disease_prediction"
+            ):
+
+                if not confirmed_symptoms:
+
+                    st.warning(
+                        "Please select at least one confirmed symptom."
+                    )
+
+                else:
+
+                    try:
+
+                        with st.spinner(
+                            "Running Random Forest prediction..."
+                        ):
+
+                            prediction_result = predict_disease(
+                                confirmed_symptoms
+                            )
+
+                        data["disease_prediction"] = (
+                            prediction_result
+                        )
+
+                        st.session_state.assessment = data
+
+                        st.rerun()
+
+                    except Exception as e:
+
+                        st.error(
+                            "Disease prediction failed."
+                        )
+
+                        st.exception(e)
+
+            # DISPLAY PREDICTION RESULTS
+
+            prediction = data.get(
+                "disease_prediction"
+            )
+
+            if prediction:
+
+                st.divider()
+
+                if prediction["success"]:
+
+                    st.success(
+                        "Disease prediction completed successfully!"
+                    )
+
+                    st.write(
+                        "**Model Used:**",
+                        prediction["model"]
+                    )
+
+                    st.markdown("### Top 3 Model Predictions")
+
+                    for i, item in enumerate(
+                        prediction["predictions"],
+                        start=1
+                    ):
+
+                        st.markdown(
+                            f"**{i}. {item['class']}**"
+                        )
+
+                        score = item["score"]
+
+                        st.progress(
+                            min(max(score / 100, 0), 1)
+                        )
+
+                        st.caption(
+                            f"Model score: {score:.2f}%"
+                        )
+
+                    st.info(
+                        prediction["notice"]
+                    )
+
+                    with st.expander(
+                        "View Confirmed Symptoms Used by Model"
+                    ):
+
+                        st.write(
+                            prediction["selected_symptoms"]
+                        )
+
+                else:
+
+                    st.warning(
+                        prediction["message"]
+                    )
+
+        # ==================================================
+        # STEP 5: SPECIALTY ROUTING AND MEDICAL RAG
+        # ==================================================
+
+        st.divider()
+
+        st.subheader(
+            "5. Specialty Routing & Medical RAG"
+        )
+
+        st.info(
+            f"Selected Specialty: {data['specialty']}"
+        )
 
         st.markdown(data["rag"])
 
@@ -333,7 +556,9 @@ with tab2:
 
     if symptom_df.empty:
 
-        st.warning("Symptom evaluation results were not found.")
+        st.warning(
+            "Symptom evaluation results were not found."
+        )
 
     else:
 
@@ -488,7 +713,11 @@ with tab2:
             selected_category = st.selectbox(
                 "Filter by category",
                 ["All Categories"] +
-                sorted(symptom_df["category"].dropna().unique())
+                sorted(
+                    symptom_df["category"]
+                    .dropna()
+                    .unique()
+                )
             )
 
             filtered = symptom_df.copy()
@@ -523,13 +752,17 @@ with tab2:
 
 with tab3:
 
-    st.header("🛡️ Safety & Emergency Detection Validation")
+    st.header(
+        "🛡️ Safety & Emergency Detection Validation"
+    )
 
     triage_df = load_csv("triage_results.csv")
 
     if triage_df.empty:
 
-        st.warning("Triage evaluation results not found.")
+        st.warning(
+            "Triage evaluation results not found."
+        )
 
     else:
 
@@ -547,13 +780,23 @@ with tab3:
 
         a, b = st.columns(2)
 
-        a.metric("Total Triage Cases", total_triage)
+        a.metric(
+            "Total Triage Cases",
+            total_triage
+        )
 
-        b.metric("Successful Executions", successful_triage)
+        b.metric(
+            "Successful Executions",
+            successful_triage
+        )
 
         st.divider()
 
-        st.subheader("Expected vs Predicted Classification")
+        # EXPECTED VS PREDICTED
+
+        st.subheader(
+            "Expected vs Predicted Classification"
+        )
 
         if all(
             c in triage_df.columns
@@ -589,6 +832,8 @@ with tab3:
 
         st.divider()
 
+        # EMERGENCY DETECTION
+
         st.subheader("Emergency Detection Results")
 
         if "expected_label" in triage_df.columns:
@@ -598,7 +843,9 @@ with tab3:
                 .value_counts()
             )
 
-        st.subheader("Individual Safety Test Results")
+        st.subheader(
+            "Individual Safety Test Results"
+        )
 
         st.dataframe(
             triage_df,

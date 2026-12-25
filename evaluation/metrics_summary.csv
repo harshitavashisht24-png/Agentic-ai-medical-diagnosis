@@ -1,0 +1,14 @@
+Metric,Value
+Total dataset result rows,207
+Successful executions,207
+Failed executions,0
+Pending executions,0
+Scored symptom cases,136
+Unscored empty-gold cases,71
+True Positives,436
+False Positives,65
+False Negatives,41
+Precision,0.8703
+Recall,0.914
+F1-score,0.8916
+Exact-match rate,0.6618

@@ -1,0 +1,20 @@
+ROBUSTNESS ANALYSIS REPORT
+============================================================
+
+Unique patterns: 304
+Features: 131
+Disease classes: 41
+CV splits: 50
+
+      Scenario  Accuracy_mean  Accuracy_std  Precision_mean  Precision_std  Recall_mean  Recall_std  Macro F1_mean  Macro F1_std  F1 Degradation
+     Added 10%          84.83          4.24           77.91           6.01        81.24        5.26          78.28          5.77           21.72
+     Added 20%          61.29          4.70           46.41           5.94        55.07        5.28          48.19          5.63           51.81
+     Added 30%          43.85          4.08           27.76           4.93        37.49        4.57          29.18          4.66           70.82
+         Clean         100.00          0.00          100.00           0.00       100.00        0.00         100.00          0.00            0.00
+Combined 20+10          78.88          5.36           71.77           6.90        75.22        6.52          71.80          6.90           28.20
+Combined 40+20          36.19          5.59           25.06           6.03        32.27        5.56          25.74          5.35           74.26
+   Missing 20%          99.21          1.21           99.33           1.18        99.34        1.02          99.21          1.25            0.79
+   Missing 40%          95.53          2.71           95.61           3.07        96.22        2.33          95.24          2.99            4.76
+   Missing 60%          79.70          5.11           80.18           5.19        82.34        4.37          78.41          5.21           21.59
+
+Note: Results are based on simulated binary symptom perturbations and repeated cross-validation. They do not represent clinical validation or actual patient data.

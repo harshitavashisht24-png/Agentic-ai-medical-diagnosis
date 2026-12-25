@@ -1,0 +1,43 @@
+Actual_Disease,Predicted_Disease,Correct,Prediction_Confidence
+Fungal infection,Fungal infection,True,1.0
+Allergy,Allergy,True,1.0
+GERD,GERD,True,1.0
+Chronic cholestasis,Chronic cholestasis,True,0.99
+Drug Reaction,Drug Reaction,True,0.9966666666666667
+Peptic ulcer diseae,Peptic ulcer diseae,True,1.0
+AIDS,AIDS,True,1.0
+Diabetes,Diabetes,True,0.9966666666666667
+Gastroenteritis,Gastroenteritis,True,1.0
+Bronchial Asthma,Bronchial Asthma,True,0.9966666666666667
+Hypertension,Hypertension,True,1.0
+Migraine,Migraine,True,1.0
+Cervical spondylosis,Cervical spondylosis,True,1.0
+Paralysis (brain hemorrhage),Paralysis (brain hemorrhage),True,0.9966666666666667
+Jaundice,Jaundice,True,1.0
+Malaria,Malaria,True,0.9933333333333333
+Chicken pox,Chicken pox,True,1.0
+Dengue,Dengue,True,1.0
+Typhoid,Typhoid,True,1.0
+hepatitis A,hepatitis A,True,1.0
+Hepatitis B,Hepatitis B,True,0.9866666666666667
+Hepatitis C,Hepatitis C,True,0.9933333333333333
+Hepatitis D,Hepatitis D,True,0.9866666666666667
+Hepatitis E,Hepatitis E,True,0.9833333333333333
+Alcoholic hepatitis,Alcoholic hepatitis,True,0.9966666666666667
+Tuberculosis,Tuberculosis,True,0.9966666666666667
+Common Cold,Common Cold,True,1.0
+Pneumonia,Pneumonia,True,1.0
+Dimorphic hemmorhoids(piles),Dimorphic hemmorhoids(piles),True,1.0
+Heart attack,Heart attack,True,0.9966666666666667
+Varicose veins,Varicose veins,True,1.0
+Hypothyroidism,Hypothyroidism,True,0.9966666666666667
+Hyperthyroidism,Hyperthyroidism,True,0.9966666666666667
+Hypoglycemia,Hypoglycemia,True,0.9966666666666667
+Osteoarthristis,Osteoarthristis,True,0.9966666666666667
+Arthritis,Arthritis,True,1.0
+(vertigo) Paroymsal  Positional Vertigo,(vertigo) Paroymsal  Positional Vertigo,True,1.0
+Acne,Acne,True,1.0
+Urinary tract infection,Urinary tract infection,True,1.0
+Psoriasis,Psoriasis,True,1.0
+Impetigo,Impetigo,True,0.9933333333333333
+Fungal infection,Fungal infection,True,0.18333333333333332
